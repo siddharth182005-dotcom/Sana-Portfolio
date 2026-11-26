@@ -1,0 +1,442 @@
+:root {
+  --bg: #080611;
+  --panel: #100d1c;
+  --panel2: #171126;
+  --muted: #a29bb4;
+  --lime: #c39bff;
+  --line: rgba(210, 190, 255, 0.13);
+  --purple: #a879ff;
+}
+
+::selection {
+  background: #9c68ff;
+  color: #fff;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 75% 4%, #29144855, transparent 38rem),
+    radial-gradient(ellipse at 10% 40%, #22102b45, transparent 32rem),
+    #080611;
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 82% 10%, #351a5c20, transparent 30rem),
+    linear-gradient(180deg, #090713 0%, #080611 54%, #0b0813 100%);
+}
+
+.app-shell::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 8% 17%, #e8d8ff99 50%, transparent 100%),
+    radial-gradient(1px 1px at 29% 42%, #d2b5ff88 50%, transparent 100%),
+    radial-gradient(1px 1px at 73% 24%, #fff8 50%, transparent 100%),
+    radial-gradient(1px 1px at 92% 63%, #e0c8ff99 50%, transparent 100%),
+    radial-gradient(1px 1px at 53% 78%, #fff7 50%, transparent 100%);
+  background-size: 360px 330px, 430px 390px, 510px 470px, 570px 510px, 620px 590px;
+  content: '';
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.ambient-one {
+  background: #9b54ff;
+  opacity: 0.14;
+}
+
+.ambient-two {
+  background: #d34eff;
+  opacity: 0.08;
+}
+
+.brand-mark,
+.button-primary {
+  border-color: #b98aff;
+  background: linear-gradient(135deg, #d2afff, #a36aff);
+  color: #150d24;
+}
+
+.button-primary:hover {
+  background: #dfc5ff;
+}
+
+.button-ghost:hover,
+.nav-cta:hover {
+  border-color: #bd91ff;
+}
+
+.nav-cta svg,
+.availability,
+.eyebrow,
+.hero h1 em,
+.section-heading h2 em,
+.contact h2 em,
+.text-link,
+.skill-icon,
+.timeline-marker,
+.education-card strong,
+.stat-card strong span,
+.achievement-row svg,
+.cert-row > span,
+.contact-details svg {
+  color: #c39bff;
+}
+
+.availability-line {
+  background: #9767ca;
+}
+
+.pulse-dot {
+  background: #ceadff;
+  box-shadow: 0 0 0 5px #b58aff25, 0 0 18px #a970ff;
+}
+
+.hero .availability {
+  border-color: #bc91ff2b;
+  background: #a879ff0d;
+}
+
+.hero-art {
+  isolation: isolate;
+}
+
+.cosmic-scene {
+  position: absolute;
+  z-index: -2;
+  inset: -85px -34px -38px;
+  overflow: hidden;
+  border-radius: 48%;
+  perspective: 900px;
+  pointer-events: none;
+}
+
+.cosmic-stars {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(2px 2px at 18% 19%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 74% 14%, #e6d3ff 50%, transparent 100%),
+    radial-gradient(2px 2px at 88% 40%, #d0a6ff 50%, transparent 100%),
+    radial-gradient(1px 1px at 24% 61%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 68% 72%, #f5eaff 50%, transparent 100%),
+    radial-gradient(2px 2px at 42% 85%, #bb8cff 50%, transparent 100%);
+  background-size: 270px 240px, 330px 290px, 400px 350px, 470px 390px, 520px 450px, 610px 510px;
+  opacity: 0.65;
+}
+
+.cosmic-canvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cosmic-scene.is-live .cosmic-planet {
+  opacity: 0;
+}
+
+.cosmic-planet {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  width: min(390px, 74vw);
+  aspect-ratio: 1;
+  border: 1px solid #d5b3ff4a;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 24% 18%, #f1dfff 0%, #bc85ff 4%, transparent 18%),
+    radial-gradient(ellipse at 31% 28%, #874bd6 0%, #46226e 32%, #23133e 59%, #0d0a17 76%);
+  box-shadow:
+    inset -28px -18px 55px #05040b,
+    inset 17px 12px 42px #f0d7ff32,
+    0 0 55px #9f5aff3b;
+  transform: translateX(-46%) rotateX(12deg) rotateY(-12deg);
+}
+
+.cosmic-planet::before,
+.cosmic-planet::after {
+  position: absolute;
+  inset: 18% -13%;
+  border: 1px solid #e8d4ff70;
+  border-radius: 50%;
+  content: '';
+  transform: rotate(-24deg) scaleY(0.35);
+}
+
+.cosmic-planet::after {
+  inset: 24% -19%;
+  border-color: #a974f16e;
+  transform: rotate(25deg) scaleY(0.4);
+}
+
+.cosmic-planet span {
+  position: absolute;
+  top: 25%;
+  left: 12%;
+  width: 23%;
+  height: 8%;
+  border: 1px solid #dbb8ff5c;
+  border-radius: 50%;
+  background: #e3c9ff20;
+  filter: blur(1px);
+  transform: rotate(-20deg);
+}
+
+.cosmic-horizon {
+  position: absolute;
+  right: -25%;
+  bottom: -7%;
+  left: -25%;
+  height: 34%;
+  background:
+    linear-gradient(180deg, transparent, #211137d9 22%, #0b0814 95%),
+    repeating-linear-gradient(90deg, #b37bff24 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(0deg, #b37bff20 0 1px, transparent 1px 29px);
+  mask-image: linear-gradient(transparent, #000 34%);
+  transform: perspective(240px) rotateX(56deg);
+  transform-origin: center bottom;
+}
+
+.portrait-backdrop {
+  z-index: -1;
+  width: 450px;
+  height: 455px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #b98aff2b, #893cff0c 48%, transparent 72%);
+}
+
+.portrait-frame {
+  border-color: #e2d2ff55;
+  box-shadow: 0 40px 100px #020107b3, 0 0 70px #a970ff22;
+}
+
+.hero-art:hover .portrait-frame {
+  box-shadow: 0 48px 110px #020107cc, 0 0 95px #b779ff38;
+}
+
+.portrait-caption {
+  border-color: #ddc6ff3d;
+  background: #100b1bba;
+}
+
+.portrait-caption-icon {
+  background: #a879ff30;
+  color: #d1adff;
+}
+
+.portrait-orbit {
+  border-color: #d3afff8c;
+}
+
+.portrait-orbit-one {
+  animation-duration: 30s;
+}
+
+.portrait-orbit-two {
+  border-color: #ff9aee60;
+  animation-duration: 38s;
+}
+
+.portrait-orbit span {
+  background: #e5cfff;
+  box-shadow: 0 0 22px #bb7cff;
+}
+
+.portrait-orbit-two span {
+  background: #ff9be8;
+  box-shadow: 0 0 22px #ff70d8;
+}
+
+.hero-art .float-card {
+  border-color: #dec8ff35;
+  background: #100c1bdd;
+  box-shadow: 0 18px 55px #0008, 0 0 30px #a45bff15;
+}
+
+.hero-art .mini-icon {
+  background: #a879ff25;
+  color: #d1afff;
+}
+
+.hero-art .mini-icon.purple {
+  background: #ff78d51e;
+  color: #ff9ae6;
+}
+
+.hero-art .art-index {
+  color: #b19bbf;
+}
+
+.hero-art .art-index span {
+  color: #d1aaff;
+}
+
+.hero-art .art-cross {
+  color: #ddaaff;
+}
+
+.skill-card,
+.project-card,
+.education-card,
+.stat-card,
+.about-statement,
+.contact-panel {
+  border-color: #ddc9ff18;
+  background-color: #100c1acc;
+  box-shadow: 0 18px 60px #00000028;
+}
+
+.skill-card {
+  background: linear-gradient(145deg, #171127e8, #0d0a16e8);
+}
+
+.skill-card:hover {
+  border-color: #bd8cff80;
+  box-shadow: 0 24px 70px #00000045, 0 0 35px #a879ff16;
+}
+
+.project-card {
+  background: linear-gradient(135deg, #151023, #0e0b17);
+}
+
+.project-card:hover,
+.education-card:hover,
+.stat-card:hover {
+  border-color: #bd8cff55;
+  box-shadow: 0 24px 70px #00000045;
+}
+
+.project-visual {
+  background:
+    radial-gradient(ellipse at 50% 45%, #a879ff2b, transparent 62%),
+    linear-gradient(145deg, #151020, #0d0a16);
+}
+
+.project-visual.molecule {
+  background:
+    radial-gradient(ellipse at 50% 45%, #ff70d51e, transparent 62%),
+    linear-gradient(145deg, #171020, #0d0a16);
+}
+
+.doc {
+  border-color: #cb9cff75;
+  background: #1d1530;
+}
+
+.doc-front span,
+.flow-line {
+  background: #c39bff;
+}
+
+.ai-node {
+  border-color: #d1aaff;
+  color: #d1aaff;
+  box-shadow: 0 0 40px #a879ff28;
+}
+
+.answer-node {
+  border-color: #ff9ae666;
+}
+
+.answer-node span {
+  background: #ff9ae699;
+}
+
+.mol-ring {
+  border-color: #c39bff85;
+}
+
+.mol-center {
+  background: #a879ff25;
+  border-color: #c8a4ff;
+  color: #e0caff;
+}
+
+.molecule-visual i {
+  background: #d4b8ff;
+  box-shadow: 0 0 18px #b17cff;
+}
+
+.molecule-visual i:nth-of-type(5) {
+  background: #ff94dc;
+}
+
+.timeline,
+.timeline-item,
+.achievement-list,
+.achievement-row,
+.cert-list,
+.cert-row {
+  border-color: #ddc9ff1e;
+}
+
+.education-card.primary-education {
+  background: linear-gradient(135deg, #211433, #110d1d);
+  border-color: #c39bff45;
+}
+
+.stat-card {
+  background: linear-gradient(145deg, #171127, #0e0b17);
+}
+
+.contact-panel {
+  background:
+    radial-gradient(ellipse at 0% 0%, #a879ff24, transparent 48%),
+    linear-gradient(135deg, #171127, #0d0a16);
+  border-color: #ddc9ff24;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #c39bff;
+  box-shadow: 0 0 0 3px #a879ff1e;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #817391;
+}
+
+.cert-row svg {
+  color: #c39bff;
+}
+
+.text-link {
+  border-color: #c39bff80;
+}
+
+.footer {
+  border-color: #ddc9ff1e;
+}
+
+@media (max-width: 760px) {
+  .cosmic-scene {
+    inset: -35px -15px -15px;
+    border-radius: 44%;
+  }
+
+  .cosmic-planet {
+    top: 9%;
+    width: min(330px, 84vw);
+  }
+
+  .cosmic-horizon {
+    height: 27%;
+  }
+
+  .portrait-backdrop {
+    width: 340px;
+    height: 390px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-orbit-one,
+  .portrait-orbit-two {
+    animation: none;
+  }
+}
