@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import {
-  BackSide, BufferAttribute, BufferGeometry, DirectionalLight, DoubleSide, Group,
-  HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  BackSide, BufferAttribute, BufferGeometry, CylinderGeometry, DirectionalLight, DoubleSide, Group,
+  HemisphereLight, LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   PerspectiveCamera, PointLight, Points, PointsMaterial, RingGeometry,
   Scene, SphereGeometry, SRGBColorSpace, WebGLRenderer
 } from 'three'
@@ -32,71 +32,119 @@ function CosmicScene() {
     renderer.outputColorSpace = SRGBColorSpace
     renderer.setClearColor(0x000000, 0)
 
-    scene.add(new HemisphereLight(0xdac6ff, 0x12091d, 2.1))
-    const keyLight = new DirectionalLight(0xf4ddff, 3.2)
+    scene.add(new HemisphereLight(0xb8dcff, 0x020817, 1.8))
+    const keyLight = new DirectionalLight(0xd7eaff, 3)
     keyLight.position.set(-4, 5, 6)
     scene.add(keyLight)
-    const rimLight = new PointLight(0xa34bff, 12, 12)
+    const rimLight = new PointLight(0x168cff, 18, 12)
     rimLight.position.set(3.5, 1.5, 2)
     scene.add(rimLight)
 
     const planetSystem = new Group()
-    planetSystem.position.set(0.35, 0.42, -1.3)
+    planetSystem.position.set(0.35, 0.28, -1.3)
     scene.add(planetSystem)
 
     const planet = new Mesh(
-      new SphereGeometry(1.92, 72, 72),
+      new SphereGeometry(2.18, 64, 48),
       new MeshStandardMaterial({
-        color: 0x593783,
-        emissive: 0x291242,
-        emissiveIntensity: 0.5,
-        roughness: 0.9,
-        metalness: 0.04
+        color: 0x071a35,
+        emissive: 0x061b3b,
+        emissiveIntensity: 0.65,
+        roughness: 0.58,
+        metalness: 0.28
       })
     )
     planetSystem.add(planet)
 
+    const nodeCount = 190
+    const nodePositions = new Float32Array(nodeCount * 3)
+    for (let index = 0; index < nodeCount; index += 1) {
+      const vertical = 1 - (index / (nodeCount - 1)) * 2
+      const horizontalRadius = Math.sqrt(1 - vertical * vertical)
+      const angle = Math.PI * (3 - Math.sqrt(5)) * index
+      nodePositions[index * 3] = Math.cos(angle) * horizontalRadius * 2.205
+      nodePositions[index * 3 + 1] = vertical * 2.205
+      nodePositions[index * 3 + 2] = Math.sin(angle) * horizontalRadius * 2.205
+    }
+
+    const connectionPositions = []
+    for (let index = 0; index < nodeCount; index += 1) {
+      for (const offset of [1, 7, 19]) {
+        const neighbor = index + offset
+        if (neighbor >= nodeCount) continue
+        connectionPositions.push(
+          nodePositions[index * 3], nodePositions[index * 3 + 1], nodePositions[index * 3 + 2],
+          nodePositions[neighbor * 3], nodePositions[neighbor * 3 + 1], nodePositions[neighbor * 3 + 2]
+        )
+      }
+    }
+    const networkGeometry = new BufferGeometry()
+    networkGeometry.setAttribute('position', new BufferAttribute(new Float32Array(connectionPositions), 3))
+    const molecularNetwork = new LineSegments(
+      networkGeometry,
+      new LineBasicMaterial({ color: 0x43aaff, transparent: true, opacity: 0.62 })
+    )
+    planetSystem.add(molecularNetwork)
+
+    const molecularNodes = new Points(
+      new BufferGeometry(),
+      new PointsMaterial({ color: 0x9bd5ff, size: 0.045, transparent: true, opacity: 0.92 })
+    )
+    molecularNodes.geometry.setAttribute('position', new BufferAttribute(nodePositions, 3))
+    planetSystem.add(molecularNodes)
+
     const atmosphere = new Mesh(
-      new SphereGeometry(1.99, 64, 64),
+      new SphereGeometry(2.27, 64, 64),
       new MeshBasicMaterial({
-        color: 0xb77bff,
+        color: 0x168cff,
         side: BackSide,
         transparent: true,
-        opacity: 0.12
+        opacity: 0.13
       })
     )
     planetSystem.add(atmosphere)
 
     const ringMaterial = new MeshBasicMaterial({
-      color: 0xe4c3ff,
+      color: 0x55b8ff,
       side: DoubleSide,
       transparent: true,
-      opacity: 0.68
+      opacity: 0.72,
+      depthWrite: false
     })
-    const ring = new Mesh(new RingGeometry(2.35, 2.39, 160), ringMaterial)
-    ring.rotation.set(1.03, 0.17, -0.25)
+    const ring = new Mesh(new RingGeometry(2.28, 2.31, 160), ringMaterial)
+    ring.rotation.x = -Math.PI / 2
+    ring.position.y = -1.88
     planetSystem.add(ring)
 
     const outerRing = new Mesh(
-      new RingGeometry(2.78, 2.8, 160),
+      new RingGeometry(2.56, 2.58, 160),
       new MeshBasicMaterial({
-        color: 0xed8be6,
+        color: 0x247de0,
         side: DoubleSide,
         transparent: true,
-        opacity: 0.42
+        opacity: 0.4,
+        depthWrite: false
       })
     )
-    outerRing.rotation.set(1.03, 0.17, -0.25)
+    outerRing.rotation.x = -Math.PI / 2
+    outerRing.position.y = -1.9
     planetSystem.add(outerRing)
+
+    const energyColumn = new Mesh(
+      new CylinderGeometry(0.025, 0.42, 2.1, 32, 1, true),
+      new MeshBasicMaterial({ color: 0x258cff, transparent: true, opacity: 0.12, side: DoubleSide, depthWrite: false })
+    )
+    energyColumn.position.y = -0.9
+    planetSystem.add(energyColumn)
 
     const moonOrbit = new Group()
     planetSystem.add(moonOrbit)
     const moon = new Mesh(
       new SphereGeometry(0.105, 24, 24),
       new MeshStandardMaterial({
-        color: 0xf1c9ff,
-        emissive: 0x9545d9,
-        emissiveIntensity: 1.7,
+        color: 0xc3ffff,
+        emissive: 0x168cff,
+        emissiveIntensity: 1.8,
         roughness: 0.35
       })
     )
@@ -106,8 +154,8 @@ function CosmicScene() {
     const secondMoon = new Mesh(
       new SphereGeometry(0.065, 20, 20),
       new MeshStandardMaterial({
-        color: 0xff9bdb,
-        emissive: 0xc13e91,
+        color: 0x98caff,
+        emissive: 0x2778e8,
         emissiveIntensity: 1.5,
         roughness: 0.4
       })
@@ -127,7 +175,7 @@ function CosmicScene() {
     const stars = new Points(
       starGeometry,
       new PointsMaterial({
-        color: 0xe8d8ff,
+        color: 0x9bcaff,
         size: 0.025,
         transparent: true,
         opacity: 0.8,
@@ -161,7 +209,7 @@ function CosmicScene() {
     let isVisible = true
     let frameId = 0
     const renderFrame = () => {
-      planet.rotation.y += 0.0013
+      planetSystem.rotation.y += 0.0013
       moonOrbit.rotation.y += 0.002
       scene.rotation.x += (targetX - scene.rotation.x) * 0.025
       scene.rotation.y += (targetY - scene.rotation.y) * 0.025
@@ -197,12 +245,19 @@ function CosmicScene() {
       root.classList.remove('is-live')
       planet.geometry.dispose()
       planet.material.dispose()
+      networkGeometry.dispose()
+      molecularNetwork.geometry.dispose()
+      molecularNetwork.material.dispose()
+      molecularNodes.geometry.dispose()
+      molecularNodes.material.dispose()
       atmosphere.geometry.dispose()
       atmosphere.material.dispose()
       ring.geometry.dispose()
       ring.material.dispose()
       outerRing.geometry.dispose()
       outerRing.material.dispose()
+      energyColumn.geometry.dispose()
+      energyColumn.material.dispose()
       moon.geometry.dispose()
       moon.material.dispose()
       secondMoon.geometry.dispose()

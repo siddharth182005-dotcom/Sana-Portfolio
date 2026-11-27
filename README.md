@@ -1,6 +1,6 @@
 # Sana Bhatt — Personal Portfolio
 
-A responsive, cosmic-inspired portfolio built with React, Vite, Tailwind CSS, Framer Motion, Three.js, and Lucide React. Its hero combines an interactive 3D planet scene with Sana's portrait.
+A responsive cinematic portfolio for **Sana Bhatt — Intelligence in Motion**, built with React, Vite, Tailwind CSS, Framer Motion, Three.js, and Lucide React. The hero combines an interactive 3D molecular scene, animated introduction, a compact profile dashboard, and Sana's supplied portrait.
 
 ## Requirements
 - Node.js 18+

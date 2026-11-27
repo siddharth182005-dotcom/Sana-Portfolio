@@ -1,0 +1,513 @@
+:root {
+  --bg: #03090c;
+  --panel: #071116;
+  --panel2: #0c1920;
+  --muted: #8ca2ac;
+  --lime: #00e0be;
+  --purple: #48aaff;
+  --line: rgba(130, 219, 229, 0.13);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 68% 12%, #007d8b27, transparent 38rem),
+    radial-gradient(ellipse at 7% 41%, #07637b1c, transparent 34rem),
+    #03090c;
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 78% 6%, #0c64721c, transparent 32rem),
+    linear-gradient(180deg, #03090c 0%, #040c10 48%, #03090c 100%);
+}
+
+.app-shell::before {
+  background-image:
+    radial-gradient(1px 1px at 8% 17%, #a9fbf699 50%, transparent 100%),
+    radial-gradient(1px 1px at 29% 42%, #5bc4ee88 50%, transparent 100%),
+    radial-gradient(1px 1px at 73% 24%, #fff8 50%, transparent 100%),
+    radial-gradient(1px 1px at 92% 63%, #4af2ce99 50%, transparent 100%),
+    radial-gradient(1px 1px at 53% 78%, #fff7 50%, transparent 100%);
+}
+
+.ambient-one {
+  background: #00d9c0;
+  opacity: 0.11;
+}
+
+.ambient-two {
+  background: #257ff0;
+  opacity: 0.07;
+}
+
+.topbar {
+  border-color: #9af4ed12;
+}
+
+.topbar.is-scrolled {
+  border-color: #52d8d044;
+  background: #041014e8;
+  box-shadow: 0 14px 40px #0008, 0 0 26px #00d9c00c;
+}
+
+.brand-mark,
+.button-primary {
+  border-color: #00e0be;
+  background: linear-gradient(135deg, #9cf7de, #19d2b4);
+  color: #031311;
+}
+
+.button-primary:hover {
+  background: #b7ffe9;
+}
+
+.nav-links a.active::after {
+  background: var(--lime);
+  box-shadow: 0 0 12px #00e0be99;
+}
+
+.nav-cta svg,
+.availability,
+.eyebrow,
+.hero h1 em,
+.section-heading h2 em,
+.contact h2 em,
+.text-link,
+.skill-icon,
+.timeline-marker,
+.education-card strong,
+.stat-card strong span,
+.achievement-row svg,
+.cert-row > span,
+.contact-details svg {
+  color: var(--lime);
+}
+
+.hero .availability {
+  border-color: #00e0be35;
+  background: #00e0be0b;
+}
+
+.pulse-dot,
+.identity-role::before {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px #00e0be1c, 0 0 18px #00e0be;
+}
+
+.hero::before {
+  background: radial-gradient(300px circle at var(--pointer-x, 75%) var(--pointer-y, 45%), #00e0be20, transparent 72%);
+}
+
+.hero::after {
+  background-image:
+    linear-gradient(#7de8e708 1px, transparent 1px),
+    linear-gradient(90deg, #7de8e708 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at 74% 52%, #000 0%, transparent 64%);
+}
+
+.cosmic-scene {
+  border-radius: 20%;
+}
+
+.cosmic-stars {
+  opacity: 0.8;
+  filter: hue-rotate(95deg) saturate(1.4);
+}
+
+.cosmic-planet {
+  border: 1px solid #53fff3a1;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 34%, 86% 81%, 50% 100%, 12% 83%, 0 34%);
+  background:
+    radial-gradient(ellipse at 25% 20%, #e1ffff 0%, #3fffea 4%, transparent 19%),
+    radial-gradient(ellipse at 34% 30%, #2da4e2 0%, #087183 34%, #063744 67%, #06131b 84%);
+  box-shadow: 0 0 62px #00d9c04d, inset 0 0 45px #44fff347;
+}
+
+.cosmic-planet::before,
+.cosmic-planet::after {
+  inset: 3% 6%;
+  border-color: #8affeb90;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 34%, 86% 81%, 50% 100%, 12% 83%, 0 34%);
+  transform: none;
+}
+
+.cosmic-planet::after {
+  inset: 20% 5%;
+  border-color: #5daeffaa;
+  clip-path: polygon(50% 0, 100% 34%, 86% 81%, 50% 100%, 12% 83%, 0 34%);
+  transform: rotate(28deg);
+}
+
+.cosmic-planet span {
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #8affeb62;
+  filter: none;
+  transform: rotate(42deg);
+}
+
+.cosmic-horizon {
+  background:
+    linear-gradient(180deg, transparent, #07313bd9 22%, #03090c 95%),
+    repeating-linear-gradient(90deg, #00e0be25 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(0deg, #00e0be20 0 1px, transparent 1px 29px);
+}
+
+.portrait-backdrop {
+  background: radial-gradient(ellipse at center, #00d9c033, #168fef13 48%, transparent 72%);
+}
+
+.portrait-frame {
+  border-color: #81eee05b;
+  box-shadow: 0 40px 100px #000a, 0 0 70px #00d9c022;
+}
+
+.hero-art:hover .portrait-frame {
+  box-shadow: 0 48px 110px #000c, 0 0 95px #00d9c042;
+}
+
+.portrait-caption {
+  border-color: #69e7dc4a;
+  background: #041317db;
+}
+
+.portrait-caption-icon,
+.hero-art .mini-icon {
+  color: var(--lime);
+  background: #00e0be20;
+}
+
+.portrait-orbit-one {
+  border-color: #36e9d8a1;
+}
+
+.portrait-orbit-two {
+  border-color: #48aaff86;
+}
+
+.portrait-orbit span {
+  background: #73ffe8;
+  box-shadow: 0 0 22px #00e0be;
+}
+
+.portrait-orbit-two span {
+  background: #66b9ff;
+  box-shadow: 0 0 22px #258aff;
+}
+
+.hero-art .float-card {
+  border-color: #7de8e83b;
+  background: #061318e8;
+  box-shadow: 0 18px 55px #0009, 0 0 30px #00d9c015;
+}
+
+.hero-art .mini-icon.purple {
+  color: #79baff;
+  background: #258aff24;
+}
+
+.hero-art .art-index,
+.identity-label {
+  color: #91aab3;
+}
+
+.hero-art .art-index span,
+.hero-art .art-cross {
+  color: var(--lime);
+}
+
+.lab-overview {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  padding: 18px 20px 20px;
+  border: 1px solid #65d8d32b;
+  background:
+    linear-gradient(110deg, #0b1c20d9, #071116f2 54%, #08141af2),
+    #071116;
+  box-shadow: 0 22px 70px #0005, inset 0 1px #e4ffff08;
+}
+
+.lab-overview::before,
+.lab-overview::after {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #32e9d1;
+  content: '';
+  pointer-events: none;
+}
+
+.lab-overview::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.lab-overview::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+.lab-overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 13px;
+  border-bottom: 1px solid #72cbd020;
+  color: #8da7b0;
+  font: 8px 'DM Mono', monospace;
+  letter-spacing: 0.15em;
+}
+
+.lab-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #5cdbc5;
+}
+
+.lab-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00e0be;
+  box-shadow: 0 0 10px #00e0be;
+}
+
+.lab-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lab-metric {
+  min-width: 0;
+  padding: 18px 24px 4px;
+  border-right: 1px solid #72cbd01c;
+}
+
+.lab-metric:first-child {
+  padding-left: 4px;
+}
+
+.lab-metric:last-child {
+  border-right: 0;
+}
+
+.lab-metric-label,
+.lab-metric small {
+  display: block;
+  color: #829ba4;
+  font: 8px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+}
+
+.lab-metric strong {
+  display: block;
+  margin: 11px 0;
+  color: #e5f6f7;
+  font-size: clamp(16px, 2vw, 22px);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.lab-metric strong span {
+  color: #83a2ac;
+  font-size: 0.52em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.lab-meter {
+  height: 2px;
+  margin: 12px 0 9px;
+  background: linear-gradient(90deg, #00e0be, #3da9f5 42%, #17333b 42%);
+  box-shadow: 0 0 9px #00e0be21;
+}
+
+.lab-metric small {
+  font-size: 7px;
+  letter-spacing: 0.06em;
+}
+
+.section-heading h2 {
+  text-transform: uppercase;
+}
+
+.about-statement,
+.skill-card,
+.project-card,
+.education-card,
+.stat-card,
+.contact-panel {
+  border-color: #6acbd023;
+  background-color: #071116e8;
+  box-shadow: 0 18px 60px #0005;
+}
+
+.about-statement,
+.skill-card,
+.education-card,
+.stat-card {
+  background: linear-gradient(145deg, #0c191f, #071015);
+}
+
+.skill-card:hover,
+.project-card:hover,
+.education-card:hover,
+.stat-card:hover,
+.achievement-row:hover,
+.cert-row:hover {
+  border-color: #00e0be71;
+  box-shadow: 0 22px 65px #0008, 0 0 30px #00d9c014;
+}
+
+.project-card {
+  background: #061015;
+}
+
+.project-visual,
+.project-visual.molecule {
+  background:
+    radial-gradient(ellipse at 50% 45%, #00d9c020, transparent 62%),
+    linear-gradient(145deg, #0a1a21, #050d12);
+}
+
+.doc {
+  border-color: #00e0be75;
+  background: #0d2525;
+}
+
+.doc-front span,
+.flow-line,
+.ai-node,
+.mol-ring,
+.mol-center {
+  border-color: #39e8d2a3;
+}
+
+.doc-front span,
+.flow-line,
+.answer-node span {
+  background: #00e0beaa;
+}
+
+.ai-node,
+.mol-center {
+  color: #82fff0;
+  box-shadow: 0 0 38px #00d9c022;
+}
+
+.answer-node {
+  border-color: #49aaff77;
+}
+
+.answer-node span {
+  background: #49aaffaa;
+}
+
+.molecule-visual i {
+  background: #83fff2;
+  box-shadow: 0 0 18px #00d9c0;
+}
+
+.molecule-visual i:nth-of-type(5) {
+  background: #6db8ff;
+}
+
+.timeline {
+  border-color: #67cdd025;
+}
+
+.timeline-item {
+  border-color: #67cdd021;
+}
+
+.timeline-item.devops-highlight {
+  position: relative;
+  padding-right: 20px;
+  padding-left: 20px;
+  border: 1px solid #00e0be4d;
+  background: linear-gradient(100deg, #00e0be0d, #071116f0 54%, #1685d40a);
+}
+
+.timeline-item.devops-highlight::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #00e0be, #4aaaff);
+  content: '';
+}
+
+.tag-outline {
+  border-color: #00e0be38;
+  color: #91ece0;
+}
+
+.education-card.primary-education {
+  border-color: #00e0be45;
+  background: linear-gradient(135deg, #0b2728, #09151b);
+}
+
+.contact-panel {
+  background:
+    radial-gradient(ellipse at 0% 0%, #00e0be17, transparent 48%),
+    linear-gradient(135deg, #0b1a20, #071116);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #00e0be;
+  box-shadow: 0 0 0 3px #00e0be1d;
+}
+
+.footer {
+  border-color: #67cdd025;
+}
+
+@media (max-width: 760px) {
+  .lab-overview {
+    margin-top: 18px;
+    padding: 15px 14px;
+  }
+
+  .lab-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-metric {
+    padding: 14px 12px;
+  }
+
+  .lab-metric:first-child {
+    padding-left: 0;
+  }
+
+  .lab-metric:nth-child(2) {
+    border-right: 0;
+  }
+
+  .lab-metric:nth-child(n + 3) {
+    border-top: 1px solid #72cbd01c;
+  }
+
+  .lab-metric strong {
+    font-size: 18px;
+  }
+
+  .timeline-item.devops-highlight {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
