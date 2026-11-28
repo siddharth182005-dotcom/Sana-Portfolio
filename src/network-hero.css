@@ -763,8 +763,14 @@ body {
 
 .hero-art {
   --portrait-orbit-radius: clamp(205px, 19vw, 252px);
-  --portrait-card-width: 138px;
-  --portrait-card-height: 172px;
+  --portrait-card-width: 210px;
+  --portrait-card-height: 278px;
+}
+
+.hero-art .cosmic-scene {
+  background:
+    radial-gradient(ellipse at 54% 48%, rgb(7 109 183 / 22%), rgb(3 34 61 / 14%) 40%, transparent 73%),
+    #020812;
 }
 
 .portrait-orbit-guide {
@@ -996,8 +1002,8 @@ body {
 @media (max-width: 980px) {
   .hero-art {
     --portrait-orbit-radius: clamp(180px, 25vw, 230px);
-    --portrait-card-width: 128px;
-    --portrait-card-height: 158px;
+    --portrait-card-width: 180px;
+    --portrait-card-height: 240px;
   }
 }
 
@@ -1013,9 +1019,9 @@ body {
 
 @media (max-width: 600px) {
   .hero-art {
-    --portrait-orbit-radius: clamp(112px, 33vw, 136px);
-    --portrait-card-width: 96px;
-    --portrait-card-height: 122px;
+    --portrait-orbit-radius: clamp(116px, 34vw, 140px);
+    --portrait-card-width: 136px;
+    --portrait-card-height: 180px;
   }
 
   .portrait-orbit-guide {

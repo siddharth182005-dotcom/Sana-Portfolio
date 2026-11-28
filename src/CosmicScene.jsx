@@ -56,7 +56,7 @@ function CosmicScene() {
     )
     planetSystem.add(planet)
 
-    const nodeCount = 190
+    const nodeCount = 640
     const nodePositions = new Float32Array(nodeCount * 3)
     for (let index = 0; index < nodeCount; index += 1) {
       const vertical = 1 - (index / (nodeCount - 1)) * 2
@@ -82,13 +82,13 @@ function CosmicScene() {
     networkGeometry.setAttribute('position', new BufferAttribute(new Float32Array(connectionPositions), 3))
     const molecularNetwork = new LineSegments(
       networkGeometry,
-      new LineBasicMaterial({ color: 0x43aaff, transparent: true, opacity: 0.62 })
+      new LineBasicMaterial({ color: 0x39c8ff, transparent: true, opacity: 0.58 })
     )
     planetSystem.add(molecularNetwork)
 
     const molecularNodes = new Points(
       new BufferGeometry(),
-      new PointsMaterial({ color: 0x9bd5ff, size: 0.045, transparent: true, opacity: 0.92 })
+      new PointsMaterial({ color: 0x9beaff, size: 0.032, transparent: true, opacity: 0.96 })
     )
     molecularNodes.geometry.setAttribute('position', new BufferAttribute(nodePositions, 3))
     planetSystem.add(molecularNodes)
